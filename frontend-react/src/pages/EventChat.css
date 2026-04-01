@@ -1,0 +1,143 @@
+.event-chat-page {
+  min-height: 100vh;
+  background: transparent;
+  color: #173c31;
+  font-family: "Poppins", sans-serif;
+}
+
+.event-chat-shell {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 18px clamp(16px, 4vw, 30px) 28px;
+}
+
+.chat-head h1 {
+  margin: 10px 0 0;
+  font-size: clamp(24px, 3vw, 34px);
+}
+
+.chat-head p {
+  margin: 8px 0 0;
+  color: #4a6e62;
+}
+
+.chat-head small {
+  display: inline-block;
+  margin-top: 6px;
+  color: #4a6e62;
+}
+
+.chat-box {
+  margin-top: 14px;
+  height: 420px;
+  overflow-y: auto;
+  border: 1px solid #d0e2d7;
+  border-radius: 12px;
+  background: #f9fcfa;
+  padding: 12px;
+}
+
+.chat-status {
+  color: #5b7b70;
+  text-align: center;
+  margin-top: 160px;
+}
+
+.message-row {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 10px;
+}
+
+.message-row.mine {
+  justify-content: flex-end;
+}
+
+.bubble {
+  max-width: min(85%, 620px);
+  background: #fff;
+  border: 1px solid #d4e5db;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 5px 16px rgba(4, 41, 27, 0.08);
+}
+
+.message-row.mine .bubble {
+  background: #ddf4e7;
+  border-color: #b8e4c9;
+}
+
+.bubble h3 {
+  margin: 0;
+  font-size: 13px;
+  color: #1e4a3f;
+}
+
+.bubble p {
+  margin: 6px 0 0;
+  line-height: 1.4;
+}
+
+.bubble small {
+  display: inline-block;
+  margin-top: 6px;
+  color: #648378;
+  font-size: 11px;
+}
+
+.chat-input-row {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  position: relative;
+  z-index: 5;
+  pointer-events: auto;
+}
+
+.chat-input-row input {
+  border: 1px solid #c8dcd0;
+  border-radius: 10px;
+  padding: 12px;
+  font: inherit;
+  background: #ffffff;
+  color: #173c31;
+  caret-color: #0a8b54;
+  pointer-events: auto;
+  user-select: text;
+}
+
+.chat-input-row button {
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(120deg, #0bae60, #07814a);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.chat-input-row button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.chat-typing {
+  margin: 8px 4px 0;
+  color: #4d786c;
+  font-size: 13px;
+}
+
+@media (max-width: 720px) {
+  .chat-box {
+    height: 380px;
+  }
+
+  .chat-input-row {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,203 @@
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+:root {
+  --site-bg-image: url("/auth-bg.jpg");
+  --site-bg-blur: 6px;
+  --site-bg-overlay: rgba(10, 24, 16, 0.34);
+  --glass-bg: rgba(228, 255, 238, 0.16);
+  --glass-bg-strong: rgba(213, 250, 226, 0.22);
+  --glass-border: rgba(154, 223, 181, 0.35);
+  --glass-shadow: 0 14px 34px rgba(2, 36, 21, 0.22);
+  --glass-text: #e9fff2;
+  --glass-muted: #b8e7ca;
+  --glass-accent: #7df1aa;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: radial-gradient(circle at 14% 18%, #2f8b57 0%, #1c5e3d 34%, #123f2e 66%, #0d2e23 100%);
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+body::before {
+  background: var(--site-bg-image) center center / cover no-repeat;
+  filter: blur(var(--site-bg-blur));
+  transform: scale(1.05);
+  z-index: 0;
+}
+
+body::after {
+  background: var(--site-bg-overlay);
+  z-index: 1;
+}
+
+body.auth-background-off::before,
+body.auth-background-off::after {
+  content: none;
+}
+
+#root {
+  min-height: 100vh;
+  position: relative;
+  z-index: 2;
+}
+
+.home-nav {
+  background: rgba(11, 52, 35, 0.58) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-shadow) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.home-nav .brand p,
+.home-nav .brand small,
+.home-nav .nav-links button,
+.home-nav .nav-actions .icon-btn {
+  color: var(--glass-text) !important;
+}
+
+.home-nav .nav-links button:hover,
+.home-nav .nav-links button.active {
+  background: rgba(125, 241, 170, 0.2) !important;
+  color: #ecfff3 !important;
+}
+
+.home-nav .nav-actions .cta {
+  background: linear-gradient(120deg, #2cc774, #129754) !important;
+  color: #ecfff3 !important;
+  border: 1px solid rgba(176, 244, 201, 0.5) !important;
+}
+
+.home-page h1,
+.create-page h1,
+.events-page h1,
+.impact-page h1,
+.profile-page h1,
+.photos-page h1,
+.event-chat-page h1,
+.home-page h2,
+.create-page h2,
+.events-page h2,
+.impact-page h2,
+.profile-page h2,
+.photos-page h2,
+.event-chat-page h2 {
+  color: var(--glass-text) !important;
+}
+
+.home-page p,
+.create-page p,
+.events-page p,
+.impact-page p,
+.profile-page p,
+.photos-page p,
+.event-chat-page p,
+.home-page small,
+.create-page small,
+.events-page small,
+.impact-page small,
+.profile-page small,
+.photos-page small,
+.event-chat-page small,
+.home-page span,
+.create-page span,
+.events-page span,
+.impact-page span,
+.profile-page span,
+.photos-page span,
+.event-chat-page span {
+  color: var(--glass-muted);
+}
+
+.stat-card,
+.event-card,
+.milestone-card,
+.badge-card,
+.updates-card,
+.my-events-card,
+.chart-card,
+.species-card,
+.benefits-card,
+.filter-card,
+.photo-card,
+.event-detail-card,
+.chat-shell,
+.chat-list,
+.chat-composer,
+.impact-loading {
+  background: var(--glass-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-shadow) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 14px !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.stat-card:hover,
+.event-card:hover,
+.milestone-card:hover,
+.badge-card:hover,
+.updates-card:hover,
+.my-events-card:hover,
+.chart-card:hover,
+.species-card:hover,
+.benefits-card:hover,
+.filter-card:hover,
+.photo-card:hover,
+.event-detail-card:hover,
+.chat-shell:hover,
+.chat-list:hover,
+.chat-composer:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(2, 36, 21, 0.28) !important;
+  border-color: rgba(176, 244, 201, 0.65) !important;
+}
+
+.my-events-list > div,
+.update-item,
+.benefits-grid > div,
+.weather-day,
+.projection-months span {
+  background: var(--glass-bg-strong) !important;
+  border: 1px solid var(--glass-border) !important;
+}
+
+.card-head button,
+.impact-cta button,
+.edit-btn {
+  background: rgba(125, 241, 170, 0.2) !important;
+  border: 1px solid rgba(176, 244, 201, 0.5) !important;
+  color: #e9fff2 !important;
+}
+
+.home-page,
+.create-page,
+.events-page,
+.impact-page,
+.profile-page,
+.photos-page,
+.event-chat-page {
+  background: transparent !important;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
